@@ -13,12 +13,12 @@
 		<meta property="og:title" content="Find out interesting facts, and see how the state of Illinois spends money on its public school system.">
 		<meta name="og:description" content="Explore Data about the Illinois Public School System: Visualize data that is collected by the Illinois State Board of Education and see how the data varies across geographic area.">
 		<meta name="viewport" content="width=device-width">
-		<meta property="og:image" content="http://thecuriousoutlier.com/assets/share@2x.png">
-		<link rel="image_src" type="image/jpeg"  href="http://thecuriousoutlier.com/assets/share@2x.png" />
+		<meta property="og:image" content="https://jlocke1979.github.io/assets/share@2x.png">
+		<link rel="image_src" type="image/png"  href="https://jlocke1979.github.io/assets/share@2x.png" />
 		<link rel="stylesheet" type="text/css" href="dist/font-awesome/css/font-awesome.css" />
     <link rel="stylesheet" type="text/css" href="dist/jssocials.css" />
     <link rel="stylesheet" type="text/css" href="dist/jssocials-theme-plain.css" />
-		<meta name="keywords" content="education funding, public school funding, illinois public school, illinois education visualization, illinois public school funding visualization, vizualization, data visualization, curious outlier, the curious outlier">
+		<meta name="keywords" content="education funding, public school funding, illinois public school, illinois education visualization, illinois public school funding visualization, data visualization">
 	</head>
 	<body>
 		<div class="welcome">
@@ -40,17 +40,17 @@
 				</p>
 				<h3 class="welcome-subheading">How to Read the Viz:</h3>
 				<p class="welcome-content">
-					Click a district to see the value of that given district. If a Green and Purple pallete is used, then White indicates values closer to the average, with Green and Purple indicating more extreme values. If an Orange color pallet is used it indicates the intensity from low to high value.
+					Click a district to see the value of that given district. If a green and purple palette is used, then white indicates values closer to the average, with green and purple indicating more extreme values. If an orange color palette is used it indicates the intensity from low to high value.
 				</p>
 				<h3 class="welcome-subheading">Sources:</h3>
 				<p class="welcome-content">
-					The Illinois school data was sourced from Illinois State Board of Education data: <a href="https://www.isbe.net/Pages/Illinois-State-Report-Card-Data.aspx (data files for 2015-2016)" target="_blank">Link to Illinois school data</a>.
+					The Illinois school data was sourced from Illinois State Board of Education data for 2015–2016: <a href="https://www.isbe.net/Pages/Illinois-State-Report-Card-Data.aspx" target="_blank">Link to Illinois school data</a>.
 				</p>
 				<p class="welcome-content">
-					The boundaries of the districts were sourced from the US Census data located at US Census. The US Census School District Codes: <a href="http://www2.census.gov/geo/docs/reference/codes/files/st17_il_schdist.txt" target="_blank">Link to district codes</a>. The TIGER/Line Shapefiles: <a href="https://www.census.gov/geo/maps-data/data/tiger-line.html" target="_blank">Link to shapefiles</a>.
+					The boundaries of the districts were sourced from the US Census. The US Census School District Codes: <a href="https://www2.census.gov/geo/docs/reference/codes/files/st17_il_schdist.txt" target="_blank">Link to district codes</a>. The TIGER/Line Shapefiles: <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html" target="_blank">Link to shapefiles</a>.
 				</p>
 				<p class="welcome-content" style="margin-bottom:30px;">
-					The linking of the two data sources were matched based on best human judgedment, based on district names. <a href="data/Local_Agency_Codes_for_school_districts_based_on_2017_v7.0.csv" target="_blank">Link to excel files</a>.
+					The linking of the two data sources was matched by human judgment, based on district names. <a href="data/Local_Agency_Codes_for_school_districts_based_on_2017_v7.0.csv" target="_blank">Link to the name-match file</a>.
 				</p>
 			</div>
 			<div class="content-break"></div>
@@ -70,6 +70,7 @@
 				<div id='variables' class="filterDistrictNames">
 					<h1>IL Public School Visualization</h1>
 					<p class="top-title menu-subtitle">Explore Data:</p>
+					<p class="menu-subtitle">Opening view: operating expenditure per pupil, 2015–2016.</p>
 					<!-- <select id="date-choice"></select> -->
 					<select id="category-choice"></select>
 					<select id="detail-choice"></select>
@@ -99,10 +100,10 @@
 		<script>
 		$("#share").jsSocials({
 			shares: ["email", "twitter", "facebook", "linkedin"],
-			url: "http://thecuriousoutlier.com/",
+			url: "https://jlocke1979.github.io/",
 			hashtags: "#IllinoisEducViz",
 			text: "Explore Data about the Illinois Public School System: Visualize data that is collected by the Illinois State Board of Education and see how the data varies across geographic area.",
-			logo: "http://thecuriousoutlier.com/assets/share@2x.png",
+			logo: "https://jlocke1979.github.io/assets/share@2x.png",
 			showLabel: false,
 			showCount: false,
 			shareIn: "blank",
