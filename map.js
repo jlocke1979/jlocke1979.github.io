@@ -25,7 +25,6 @@ var details = ["Select a Category From Above"];
 var ranges = {};
 var DEFAULT_PROPERTY = "OEPP_2016";
 var DEFAULT_CATEGORY = "Other Finance Details";
-var DEFAULT_DETAIL_LABEL = "OEPP 2016";
 var selectedProperty = DEFAULT_PROPERTY;
 
 function legendEntry(holder, index) {
@@ -69,9 +68,36 @@ function formatLegendValue(property, value, holder) {
   return number.toFixed(1);
 }
 
+function measureLabel(property) {
+  if (property === "OEPP_2016") return "Operating expenditure per pupil, 2015\u20132016";
+  return property.replace(/_/g, " ");
+}
+
+function isMissingValue(value) {
+  return value === null || value === undefined || value === "" || isNaN(Number(value));
+}
+
+function hideMissing(layer, property) {
+  if (!layer || !layer.eachLayer) return;
+  layer.eachLayer(function (featureLayer) {
+    var feature = featureLayer.feature;
+    var value = feature && feature.properties ? feature.properties[property] : null;
+    if (isMissingValue(value)) featureLayer.setStyle({ fillOpacity: 0 });
+  });
+}
+
+function appendDetailOptions(menu, fields) {
+  menu.empty();
+  $.each(fields, function (index, value) {
+    var field = $.trim(value);
+    var option = $("<option></option>").text(field === "OEPP_2016" ? measureLabel(field) : field.replace(/_/g, " "));
+    if (field === "OEPP_2016") option.attr("value", field);
+    menu.append(option);
+  });
+}
+
 function popupHtml(property, feature, holder) {
-  var label = property.replace(/_/g, " ");
-  return '<p class="popup-title"><b>District Name: </b>' + feature.properties.NAME + '</p><br><b>' + label + ': </b>' + formatMeasure(property, feature.properties[property], holder);
+  return '<p class="popup-title"><b>District Name: </b>' + feature.properties.NAME + '</p><br><b>' + measureLabel(property) + ': </b>' + formatMeasure(property, feature.properties[property], holder);
 }
 
 function legendMarkup(property, limits, colors, holder) {
@@ -82,19 +108,14 @@ function legendMarkup(property, limits, colors, holder) {
   });
   var low = formatLegendValue(property, limits[0], holder);
   var high = formatLegendValue(property, limits[limits.length - 1], holder);
-  return '<div class="labels"><div class="min">' + property.replace(/_/g, " ") + " · " + low + " to " + high + "</div></div><ul>" + labels.join("") + "</ul>";
+  return '<div class="labels"><div class="min">' + measureLabel(property) + " · " + low + " to " + high + "</div></div><ul>" + labels.join("") + "</ul>";
 }
 
 function showDefaultMeasureInMenu() {
   $.getJSON("data/data_v1.json", function (data) {
-    var vals = data.financeDetails2016.split(",");
-    var detailMenu = $("#detail-choice");
     $category.val(DEFAULT_CATEGORY);
-    detailMenu.empty();
-    $.each(vals, function (index, value) {
-      detailMenu.append("<option>" + value.replace(/_/g, " ") + "</option>");
-    });
-    detailMenu.val(DEFAULT_DETAIL_LABEL);
+    appendDetailOptions($("#detail-choice"), data.financeDetails2016.split(","));
+    $("#detail-choice").val(DEFAULT_PROPERTY);
     selectedProperty = DEFAULT_PROPERTY;
   });
 }
@@ -171,20 +192,14 @@ $("#category-choice").change(function() {
       }
 
     //updates detailed feild based off of category and year
-    var detailMenu = $("#detail-choice");
-    detailMenu.empty();
-    $.each(vals, function(index, value) {
-      var newTempVal = value.replace(/_/g, ' ');//remove "_" so it is more readable
-      detailMenu.append("<option>" + newTempVal + "</option>");
-    });
+    appendDetailOptions($("#detail-choice"), vals);
   });
 });
 
 
 // function that gets & sets a variable to whatever the user selects
 function setVariable(name) {
-  var newName = name.replace(/ /g, '_'); //add "_" so it works with geojson
-  selectedProperty = newName;
+  selectedProperty = name.indexOf(" ") === -1 ? name : name.replace(/ /g, "_");
   return selectedProperty;
 }
 
@@ -230,6 +245,7 @@ function updateMap(selectedProperty) {
         layer.bindPopup(popupHtml(selectedProperty, feature, propertyHolder));
       }
     }).addTo(map);
+    hideMissing(unifiedMap, selectedProperty);
 
     unifiedLegend = L.control({ position: 'bottomleft' });
     unifiedLegend.onAdd = function (unifiedLayer, map) {
@@ -260,6 +276,7 @@ function updateMap(selectedProperty) {
         layer.bindPopup(popupHtml(selectedProperty, feature, propertyHolder));
       }
     }).addTo(map);
+    hideMissing(secondaryMap, selectedProperty);
   } else {
   console.log('sec does not exist here');
   }
@@ -281,6 +298,7 @@ function updateMap(selectedProperty) {
           layer.bindPopup(popupHtml(selectedProperty, feature, propertyHolder));
         }
       }).addTo(map);
+      hideMissing(elementaryMap, selectedProperty);
     } else {
     console.log('ele does not exist here');
     }
@@ -356,6 +374,7 @@ $.when(
       layer.bindPopup(popupHtml(DEFAULT_PROPERTY, feature, propertyHolder));
     }
   }).addTo(map);
+  hideMissing(unifiedMap, DEFAULT_PROPERTY);
 
   unifiedLegend = L.control({ position: 'bottomleft' });
   unifiedLegend.onAdd = function (map) {
@@ -384,6 +403,7 @@ $.when(
       layer.bindPopup(popupHtml(DEFAULT_PROPERTY, feature, propertyHolder));
     }
   }).addTo(map);
+  hideMissing(secondaryMap, DEFAULT_PROPERTY);
 
   // Elementary Layer
   elementaryMap = L.choropleth(elementaryLayer, {
@@ -400,6 +420,7 @@ $.when(
       layer.bindPopup(popupHtml(DEFAULT_PROPERTY, feature, propertyHolder));
     }
   }).addTo(map);
+  hideMissing(elementaryMap, DEFAULT_PROPERTY);
 
   var uniLegendHTML = unifiedLegend.getContainer();
 
