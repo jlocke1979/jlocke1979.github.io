@@ -320,7 +320,8 @@ div, .info, .legend, .leaflet-control {
 }
 #legends {
 	position: relative;
-	height: 85px;
+	height: auto;
+	min-height: 85px;
 	line-height: 1.5;
 }
 .legend ul {
